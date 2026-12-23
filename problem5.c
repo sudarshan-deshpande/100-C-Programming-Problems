@@ -1,36 +1,36 @@
-/*Write a program to read the length and breadth
-of a rectangle and print its area and perimeter.*/
+/*Write a program to read the length and breadth of a rectangle and print its area and perimeter.*/
 
 #include <stdio.h>
 
-int input()
+int input(float *length, float *breadth)
 {
-    int num;
-    scanf("%d", &num);
-    return num;
+    return scanf("%f%f", length, breadth);
 }
 
-int area(int length, int breadth)
+float area(float length, float breadth)
 {
-    return length * breadth;
+    return (length) * (breadth);
 }
 
-int perimeter(int length, int breadth)
+float perimeter(float length, float breadth)
 {
     return 2 * (length + breadth);
 }
 
 int main()
 {
-    int length, breadth;
-    printf("Enter length: ");
-    scanf("%d", &length);
-
-    printf("Enter breadth: ");
-    scanf("%d", &breadth);
-
-    printf("Area = %d sq units\n", area(length, breadth));
-    printf("Perimeter = %d units\n", perimeter(length, breadth));
+    float length, breadth;
+    printf("Enter Length and Breadth : ");
+    if (input(&length, &breadth) == 2 && length > 0 && breadth > 0)
+    {
+        printf("Area of rectangle = %.2f\n", area(length, breadth));
+        printf("Perimeter of rectangle = %.2f\n", perimeter(length, breadth));
+    }
+    else
+    {
+        printf("Invalid Input\n");
+        return 1;
+    }
 
     return 0;
 }

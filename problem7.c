@@ -2,34 +2,23 @@
 
 #include <stdio.h>
 
-int input()
-{
-    int num;
-    scanf("%d", &num);
-    return num;
-}
-
-void swap(int *num1, int *num2)
-{
-    *num1 = *num1 + *num2;
-    *num2 = *num1 - *num2;
-    *num1 = *num1 - *num2;
-}
 int main()
 {
-    int num1, num2;
+    int a, b;
+    printf("Enter two numbers : ");
+    if (scanf("%d%d", &a, &b) == 2)
+    {
+        printf("Before Swapping : %d,%d\n", a, b);
+        a = a + b;
+        b = a - b;
+        a = a - b;
+    }
+    else
+    {
+        printf("Invalid Input\n");
+        return 1;
+    }
 
-    printf("Enter first number: ");
-    num1 = input();
-
-    printf("Enter second number: ");
-    num2 = input();
-
-    swap(&num1, &num2);
-
-    printf("After swapping\n");
-    printf("First number = %d\n", num1);
-    printf("Second number = %d\n", num2);
-
+    printf("After swapping : %d,%d\n", a, b);
     return 0;
 }

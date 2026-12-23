@@ -1,35 +1,27 @@
-// Write a program to swap two numbers using a third variable.
+/*Write a program to swap two numbers using a third variable.*/
 
 #include <stdio.h>
 
-int input()
-{
-    int num;
-    scanf("%d", &num);
-    return num;
-}
-
-void swap(int *n1, int *n2)
-{
-    int temp;
-    temp = *n1;
-    *n1 = *n2;
-    *n2 = temp;
-}
-
 int main()
 {
-    printf("Enter first number: ");
-    int num1 = input();
+    int a, b;
+    int temp;
 
-    printf("Enter second number: ");
-    int num2 = input();
+    printf("Enter two numbers : ");
+    if (scanf("%d%d", &a, &b) == 2)
+    {
+        printf("Before swap : %d %d\n", a, b);
 
-    swap(&num1, &num2);
+        temp = a;
+        a = b;
+        b = temp;
 
-    printf("After swapping:\n");
-    printf("First number  = %d\n", num1);
-    printf("Second number = %d\n", num2);
-
+        printf("After swap : %d %d", a, b);
+    }
+    else
+    {
+        printf("Invalid Input\n");
+        return 1;
+    }
     return 0;
 }

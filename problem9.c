@@ -2,37 +2,53 @@
 
 #include <stdio.h>
 
-void input(int arr[5])
+int input(int student[5])
 {
     for (int i = 0; i < 5; i++)
     {
-        scanf("%d", &arr[i]);
+        if (scanf("%d", &student[i]) != 1)
+        {
+            return 0;
+        }
+
+        if (student[i] < 0 || student[i] > 100)
+        {
+            return 0;
+        }
     }
+    return 1;
 }
 
-int total(int arr[5])
+int total(int student[5])
 {
-    int sum = arr[0];
-    for (int i = 1; i < 5; i++)
+    int sum = 0;
+    for (int i = 0; i < 5; i++)
     {
-        sum += arr[i];
+        sum += student[i];
     }
     return sum;
 }
 
-float average(int arr[5])
+float average(int sum)
 {
-    return (float)total(arr) / 5;
+    return (float)sum / 5;
 }
 
 int main()
 {
-    int arr[5];
-    printf("Enter elements in array: ");
-    input(arr);
+    int student[5];
+    if (input(student) == 1)
+    {
+        int sum = total(student);
 
-    printf("Total = %d\n", total(arr));
-    printf("Average = %.2f\n", average(arr));
+        printf("Total marks = %d\n", sum);
+        printf("Average marks = %.2f\n", average(sum));
+    }
+    else
+    {
+        printf("Invalid Input\n");
+        return 1;
+    }
 
     return 0;
 }

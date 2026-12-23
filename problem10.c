@@ -1,38 +1,29 @@
 /*Write a program to read seconds and convert them into hours, minutes and seconds.*/
+
 #include <stdio.h>
-
-int input_seconds()
-{
-    int seconds;
-    scanf("%d", &seconds);
-    return seconds;
-}
-
-int hours(int seconds)
-{
-    return seconds / 3600;
-}
-
-int minutes(int seconds)
-{
-    return (seconds % 3600) / 60;
-}
-
-int remaining_seconds(int seconds)
-{
-    return seconds % 60;
-}
 
 int main()
 {
     int seconds;
+    printf("Enter seconds : ");
+    if (scanf("%d", &seconds) == 1 && seconds >= 0)
+    {
 
-    printf("Enter time in seconds: ");
-    seconds = input_seconds();
+        int hours = seconds / 3600;
 
-    printf("\nHours   = %d\n", hours(seconds));
-    printf("Minutes = %d\n", minutes(seconds));
-    printf("Seconds = %d\n", remaining_seconds(seconds));
+        int remaining_seconds = seconds % 3600;
 
+        int minutes = remaining_seconds / 60;
+
+        int final_seconds = remaining_seconds % 60;
+
+        printf("Hours : Minutes : Seconds : %d : %d : %d\n", hours, minutes, final_seconds);
+    }
+
+    else
+    {
+        printf("Invalid Input\n");
+        return 1;
+    }
     return 0;
 }

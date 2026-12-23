@@ -2,15 +2,29 @@
 
 #include <stdio.h>
 
+int input(float *celcius)
+{
+    return scanf("%f", celcius);
+}
+
+float celcius_to_fahrenheit(float celcius)
+{
+    return ((float)9 / 5) * celcius + 32;
+}
+
 int main()
 {
     float celcius;
-    float fahrenheit;
-
-    printf("Enter temperature in degrees: ");
-    scanf("%f", &celcius);
-
-    fahrenheit = (celcius * (9.0f / 5.0f)) + 32.0f;
+    printf("Enter temperature in celcius : ");
+    if (input(&celcius) == 1)
+    {
+        printf("Temperature in fahrenheit = %.2f\n", celcius_to_fahrenheit(celcius));
+    }
+    else
+    {
+        printf("Invalid Input\n");
+        return 1;
+    }
 
     return 0;
 }

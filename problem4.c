@@ -1,41 +1,39 @@
-/* Write a program to read the radius of a circle and
-   print its area and circumference. */
+/*Write a program to read the radius of a circle and print its area and circumference.*/
 
 #include <stdio.h>
 
-#define PI 3.14f
+#define PI 3.141592653589793
 
-int input(void)
+int input(float *rad)
 {
-    int rad;
-
-    printf("Enter radius: ");
-
-    if (scanf("%d", &rad) != 1)
-    {
-        printf("Invalid input!\n");
-        return 0;
-    }
-
-    return rad;
+    return scanf("%f", rad);
 }
 
-float area(int rad)
+float area(float rad)
 {
     return PI * rad * rad;
 }
 
-float circumference(int rad)
+float circumference(float rad)
 {
-    return 2.0f * PI * rad;
+    return 2 * PI * rad;
 }
 
-int main(void)
+int main()
 {
-    int rad = input();
+    float rad;
+    printf("Enter Radius : ");
+    if (input(&rad) == 1 && rad >= 0)
+    {
 
-    printf("Area          = %.2f sq. units\n", area(rad));
-    printf("Circumference = %.2f units\n", circumference(rad));
+        printf("Area = %.2f\n", area(rad));
+        printf("Perimeter = %.2f\n", circumference(rad));
+    }
+    else
+    {
+        printf("Invalid Input\n");
+        return 1;
+    }
 
     return 0;
 }

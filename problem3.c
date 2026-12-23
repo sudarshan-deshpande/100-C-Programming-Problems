@@ -1,10 +1,11 @@
+/*Write a program to read two numbers and print their sum,
+difference, product and quotient.*/
+
 #include <stdio.h>
 
-int input(void)
+int input(int *a, int *b)
 {
-    int num;
-    scanf("%d", &num);
-    return num;
+    return scanf("%d%d", a, b);
 }
 
 int sum(int a, int b)
@@ -21,28 +22,35 @@ int product(int a, int b)
 {
     return a * b;
 }
-
-int quotient(int a, int b)
+float quotient(int a, int b)
 {
-    return a / b;
+    return (float)a / b;
 }
 
-int main(void)
+int main()
 {
-    printf("Enter first number: ");
-    int num1 = input();
+    int a, b;
 
-    printf("Enter second number: ");
-    int num2 = input();
+    printf("Enter two numbers : ");
 
-    printf("Sum = %d\n", sum(num1, num2));
-    printf("Difference = %d\n", difference(num1, num2));
-    printf("Product = %d\n", product(num1, num2));
+    if (input(&a, &b) != 2)
+    {
+        printf("Invalid Input\n");
+        return 1;
+    }
 
-    if (num2 != 0)
-        printf("Quotient = %d\n", quotient(num1, num2));
+    printf("Sum = %d\n", sum(a, b));
+    printf("Difference = %d\n", difference(a, b));
+    printf("Product = %d\n", product(a, b));
+
+    if (b != 0)
+    {
+        printf("Quotient = %.2f\n", quotient(a, b));
+    }
     else
-        printf("Quotient = Undefined (division by zero)\n");
+    {
+        printf("Quotient = Undefined (Division by zero)\n");
+    }
 
     return 0;
 }
